@@ -1,2 +1,40 @@
-:root{font:16px system-ui,sans-serif;color:#fff;background:#101012;color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:24px 16px}main{max-width:420px;margin:auto;background:#19191c;border:1px solid #343438;border-radius:16px;padding:24px}.marca{font-size:1.65rem;font-weight:900;letter-spacing:.04em;border-left:5px solid #e32732;padding-left:10px}.marca span{color:#ff6670;font-size:.7em}header p,small,.nota{color:#bfc0c3}h1{font-size:1.6rem}p{line-height:1.5}form{display:grid;gap:9px}label{font-weight:600;margin-top:8px}input,button{min-height:48px;border:1px solid #666;border-radius:8px;padding:12px;font:inherit;width:100%}input{background:#0e0e10;color:white}input:focus,button:focus-visible{outline:3px solid #fff;outline-offset:2px}button{background:#bf1624;color:#fff;font-weight:700;margin-top:12px;border:none}button:disabled{opacity:.5}#estado{font-weight:600;overflow-wrap:anywhere}.nota{font-size:.88rem}
-.marca-original{display:block;width:100%;height:auto;max-width:350px;margin:auto}
+/* La misma cara que la entrada de la caja: tarjeta, marca arriba, claro y oscuro según el teléfono. */
+@font-face{font-family:Inter;src:url("./inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--f:#f2f2f7;--h:#fff;--t:#0b0b0c;--s:#606066;--l:#d8d8dd;--c:#e6e6eb;--campo:#fff;--r:#e50914;--rt:#c8000b;--rf:#ffe9ea;--ok:#0f7a3d;--okf:#e0f5e8;--foco:#1d6fd8;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.38;color:var(--t);background:var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+@media(prefers-color-scheme:dark){:root{--f:#000;--h:#1c1c1e;--t:#fff;--s:#a5a5ac;--l:#38383a;--c:#2c2c2e;--campo:#2c2c2e;--rt:#ff7a73;--rf:#3a1416;--ok:#5fdc8e;--okf:#11301d;--foco:#6fb1ff}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0}
+main{min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center}
+.tarjeta{background:var(--h);border-radius:28px;padding:24px 20px}
+.marca{display:block;height:74px;margin:0 auto 14px;fill:currentColor}
+.marca .uno{fill:var(--r)}
+h1{margin:0;font-size:25px;line-height:1.18;letter-spacing:-.015em;text-align:center;overflow-wrap:anywhere}
+.intro{margin:6px 0 0;color:var(--s);text-align:center}
+form{display:grid;gap:16px;margin-top:22px}
+.campo{display:grid;gap:7px}
+label{font-size:15px;font-weight:500}
+small{color:var(--s);font-size:14px}
+input{font:inherit;color:inherit;width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--l);border-radius:14px;background:var(--campo);appearance:none}
+input::placeholder{color:var(--s);opacity:1;letter-spacing:normal}
+input[aria-invalid=true]{border-color:var(--rt)}
+.con-prefijo{display:flex;align-items:center;gap:10px}
+.con-prefijo span{font-weight:600}
+.con-boton{position:relative}
+.con-boton input{padding-right:98px}
+.con-boton button{position:absolute;top:4px;right:4px;bottom:4px;min-height:44px;padding:0 12px;border-radius:11px;background:none;color:var(--t);font-size:15px}
+.codigo:not(:placeholder-shown){letter-spacing:.22em;font-weight:600}
+button{font:inherit;font-weight:600;min-height:54px;padding:10px 16px;border:0;border-radius:16px;background:var(--t);color:var(--h);cursor:pointer;transition:transform .12s}
+button:not(:disabled):active{transform:scale(.98)}
+button:disabled{background:var(--c);color:var(--s);cursor:default}
+:is(button,input):focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.error,#estado:not(:empty){margin:0;padding:12px 14px;border-radius:14px;background:var(--rf);color:var(--rt);overflow-wrap:anywhere}
+#estado{margin:0}
+#estado:not(:empty){margin-top:16px}
+#estado.espera{background:var(--c);color:var(--t)}
+#estado.bien{background:var(--okf);color:var(--ok);text-align:center;font-weight:600}
+.nota{margin:14px 12px 0;color:var(--s);font-size:15px;text-align:center}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+/* Teléfono acostado o tablet: los campos van de dos en dos y cabe todo. */
+@media(min-width:700px){main{max-width:760px}form{grid-template-columns:1fr 1fr;align-items:start}.error,#enviar{grid-column:1/-1}}
