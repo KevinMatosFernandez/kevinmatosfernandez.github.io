@@ -1,1 +1,0 @@
-import{t as e}from"./react-CvnImTBr.js";import"./build-upVQYa_o.js";import{K as t}from"./index-B1k_zfjD.js";var n=e();t();function r({propietario:e}){let[t,r]=(0,n.useState)(``),[i,a]=(0,n.useState)(!1);return null}export{r as ServiciosFicticios};
