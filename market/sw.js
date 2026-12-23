@@ -26,7 +26,8 @@ self.addEventListener("fetch", e => {
 // El aviso llega vacío. El texto es siempre el mismo: en la pantalla bloqueada no sale nada del negocio.
 self.addEventListener("push", e => e.waitUntil(self.registration.showNotification("DIEZ67 Dirección", { body: "Hay algo que espera tu respuesta", tag: "decidir", renotify: true, icon: "./icono-192.png", badge: "./insignia-96.png", lang: "es" })));
 self.addEventListener("notificationclick", e => { e.notification.close(); e.waitUntil((async () => {
-  const v = (await self.clients.matchAll({ type: "window", includeUncontrolled: true }))[0];
+  // El panel de pruebas y el real viven en la misma dirección: solo vale una ventana de este.
+  const v = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).find(c => c.url.startsWith(self.registration.scope));
   if (v) { v.postMessage({ ir: "decidir" }); try { await v.focus(); return; } catch { /* se abre otra */ } }
   await self.clients.openWindow("./?ir=decidir");
 })()); });
