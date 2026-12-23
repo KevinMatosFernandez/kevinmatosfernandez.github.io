@@ -1,0 +1,1 @@
+var e=e=>{let t=Math.round(e*100)/100||0;return t.toLocaleString(`es-ES`,{minimumFractionDigits:Number.isInteger(t)?0:2,maximumFractionDigits:2})};export{e as t};
