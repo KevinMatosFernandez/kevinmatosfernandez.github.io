@@ -1,7 +1,12 @@
 // Guarda solo los archivos del propio panel (pantalla, letra, iconos) para que abra rápido y aunque falle internet.
 // Nunca guarda respuestas del servidor: ventas, avisos y sesión van a otra dirección y ni pasan por aquí.
 const CAJA = "diez67-direccion-1", MAXIMO = 24;
-self.addEventListener("install", () => self.skipWaiting());
+// Al instalarse guarda ya la pantalla, para que abra sin internet desde la primera visita. Si no puede, no importa: se guarda al usarla.
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil((async () => {
+  const inicio = new URL("./", self.registration.scope).href, r = await fetch(inicio, { cache: "no-cache" }); if (!r.ok) return;
+  const c = await caches.open(CAJA), piezas = [...(await r.clone().text()).matchAll(/(?:src|href)="(?:\.?\/)?(assets\/[\w.-]+)"/g)].map(x => inicio + x[1]);
+  await c.addAll(piezas); await c.put(inicio, r);
+})().catch(() => {})); });
 self.addEventListener("activate", e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith("diez67-direccion-") && k !== CAJA) await caches.delete(k); await self.clients.claim(); })()));
 async function guardar(clave, r) { if (!r.ok || r.type !== "basic") return; const c = await caches.open(CAJA); await c.put(clave, r); const k = await c.keys(); for (const x of k.slice(0, Math.max(0, k.length - MAXIMO))) if (!x.url.endsWith("/")) await c.delete(x); }
 async function pagina(e) {
