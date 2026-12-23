@@ -1,6 +1,6 @@
 // Guarda solo los archivos del propio panel (pantalla, letra, iconos) para que abra rápido y aunque falle internet.
 // Nunca guarda respuestas del servidor: ventas, avisos y sesión van a otra dirección y ni pasan por aquí.
-const CAJA = "diez67-direccion-1", MAXIMO = 24;
+const CAJA = "diez67-direccion-1", MAXIMO = 90;
 // Al instalarse guarda ya la pantalla, para que abra sin internet desde la primera visita. Si no puede, no importa: se guarda al usarla.
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil((async () => {
   const inicio = new URL("./", self.registration.scope).href, r = await fetch(inicio, { cache: "no-cache" }); if (!r.ok) return;
