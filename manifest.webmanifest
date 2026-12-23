@@ -1,0 +1,2 @@
+{"id":"./","name":"DIEZ67 Dirección","short_name":"Dirección","description":"Panel de dirección de DIEZ67 MARKET","lang":"es","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#FFFFFF","theme_color":"#0A0A0A",
+"icons":[{"src":"icono-192.png","sizes":"192x192","type":"image/png"},{"src":"icono-512.png","sizes":"512x512","type":"image/png"},{"src":"icono-redondo-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
