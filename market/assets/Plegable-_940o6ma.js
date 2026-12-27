@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-B3vZP9zy.js";var t=e();function n({titulo:e,cuenta:n,abierto:r=!1,children:i}){return(0,t.jsxs)(`details`,{className:`grupo`,open:r,children:[(0,t.jsxs)(`summary`,{children:[(0,t.jsx)(`span`,{children:(0,t.jsx)(`h3`,{children:e})}),n!==void 0&&(0,t.jsx)(`b`,{children:n})]}),i]})}export{n as t};
